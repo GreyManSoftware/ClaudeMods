@@ -54,3 +54,7 @@ claude plugin marketplace add <path-to-clone>
 
 Edits then take effect after `/reload-plugins` or a restart, with no reinstall. Check a mod with
 `claude plugin validate plugins/<mod>`.
+
+## Licence
+
+[MIT](LICENSE).

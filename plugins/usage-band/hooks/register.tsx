@@ -143,7 +143,7 @@ export const register: Register = on => {
           dimColor
           label={`◐ ${v}`}
           onPress={async () => {
-            const nextVariant = VARIANTS[(VARIANTS.indexOf(v) + 1) % VARIANTS.length]
+            const nextVariant = VARIANTS[(VARIANTS.indexOf(v) + 1) % VARIANTS.length] ?? 'compact'
             await update($, variant, () => nextVariant)
             const layout: SharedLayout = { variant: nextVariant, at: await $.clock.now() }
             await $.store.set('layout', layout)

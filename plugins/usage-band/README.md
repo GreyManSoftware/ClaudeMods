@@ -1,5 +1,13 @@
 # usage-band
 
+Install (Claude Code 2.1.275 or later), at the prompt of a terminal session:
+
+```
+/plugin install usage-band --marketplace GreyManSoftware/ClaudeMods
+```
+
+In the desktop app, or for other ways to install, see the [repository README](../../README.md#install).
+
 A band above the prompt box showing, colour-coded by level:
 
 | Metric | Source | Colours |
@@ -17,6 +25,7 @@ cache read/write split). `✕` hides the band for the session.
 ## Files
 
 - `.claude-plugin/plugin.json`: manifest.
+- `.claude-plugin/icon.png`: listing icon (1024 px).
 - `hooks/hooks.json`: points the engine at the hooks module.
 - `hooks/register.tsx`: the mod. Refreshes figures on `session.start`, every 60 s and on each main-loop
   `turn.complete` (via `$.session.usage()` and the turn's `usage`), and draws on `ui.render` for `AbovePrompt`.
