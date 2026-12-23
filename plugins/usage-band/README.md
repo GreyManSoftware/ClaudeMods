@@ -12,7 +12,7 @@ A band above the prompt box showing, colour-coded by level:
 
 | Metric | Source | Colours |
 | --- | --- | --- |
-| Context | % of the model's context window used | green < 50%, amber 50–79%, red ≥ 80% |
+| Context | % of the auto-compact window used (the model's full window if there is no smaller limit) | green < 50%, amber 50–79%, red ≥ 80% |
 | Session | 5-hour rate-limit window | same |
 | Week | 7-day rate-limit window (plus any per-model weekly windows the API reports) | same |
 | Cache | hit rate of the last turn: cache-read tokens ÷ all prompt tokens | green ≥ 80%, amber 50–79%, red < 50% |
@@ -28,5 +28,7 @@ cache read/write split). `✕` hides the band for the session.
 - `.claude-plugin/icon.png`: listing icon (1024 px).
 - `hooks/hooks.json`: points the engine at the hooks module.
 - `hooks/register.tsx`: the mod. Refreshes figures on `session.start`, every 60 s and on each main-loop
-  `turn.complete` (via `$.session.usage()` and the turn's `usage`), and draws on `ui.render` for `AbovePrompt`.
+  `turn.complete` (via `$.session.usage({ breakdown: 'summary' })`, estimated locally with no API calls, and the turn's
+  `usage`), and draws on `ui.render` for `AbovePrompt`.
 - `types/index.d.ts`: the `$.state` contract for the values it keeps.
+- `tests/context.test.tsx`: context percentage tests; run `claude plugin test plugins/usage-band`.

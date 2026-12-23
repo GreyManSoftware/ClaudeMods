@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register } from 'claude-code'
+import type { EngineInterface, Register, SessionContextUsage } from 'claude-code'
 
 import type { Limit, SharedLayout, SharedLimits, Snapshot, Variant } from '../types'
 
@@ -57,10 +57,23 @@ const hitRate = (snap: Snapshot): number | undefined => {
 
 const hitText = (pct: number | undefined): string => (pct === undefined ? '—' : `${pct}% hit`)
 
+// The window that fills up is the auto-compact one, which can be smaller than the model's. Only the breakdown
+// has it; without one, the model's window is the best there is.
+const windowOf = (context: SessionContextUsage): number => {
+  const compactAt = context.breakdown?.rawMaxTokens
+  return compactAt !== undefined && Number.isFinite(compactAt) && compactAt > 0 ? compactAt : context.window
+}
+
+// `context.percent` is measured against the model's window, so the share is worked out here instead.
+const percentOf = (used: number | undefined, window: number): number | undefined =>
+  used === undefined || !(window > 0) ? undefined : Math.min(100, Math.round((used / window) * 100))
+
 // Rate limits arrive only with a session's own API responses, so an idle session's go stale. A session that
 // just got a reply shares its reading through $.store, and every session shows whichever reading is newest.
 async function refresh($: EngineInterface, startedAt: number, fromResponse?: Partial<Snapshot>) {
-  const usage = await $.session.usage()
+  // A summary breakdown is estimated locally: it sends no token-count requests.
+  const usage = await $.session.usage({ breakdown: 'summary' })
+  const contextWindow = windowOf(usage.context)
   const at = await $.clock.now()
   const own: Limit[] = usage.rateLimits.map(l => ({ kind: l.kind, percentUsed: l.percentUsed, resetsAt: l.resetsAt }))
 
@@ -74,11 +87,11 @@ async function refresh($: EngineInterface, startedAt: number, fromResponse?: Par
     const ownAt = fromResponse ? at : prev?.limitsAt ?? 0
     const isSharedNewer = shared !== undefined && shared.at > ownAt
     return {
-      ...(prev ?? { limits: [], contextWindow: usage.context.window }),
+      ...(prev ?? { limits: [], contextWindow }),
       ...fromResponse,
-      contextPercent: usage.context.percent,
+      contextPercent: percentOf(usage.context.tokens, contextWindow),
       contextTokens: usage.context.tokens,
-      contextWindow: usage.context.window,
+      contextWindow,
       limits: isSharedNewer ? shared.limits : own,
       limitsAt: isSharedNewer ? shared.at : ownAt,
       costUsd: usage.cost?.usd,
@@ -104,7 +117,7 @@ export const register: Register = on => {
     await update($, variant, () => 'compact')
     await refresh($, startedAt)
     tick?.cancel()
-    // Picks up other sessions' readings and layout choice; usage() without a breakdown is free.
+    // Picks up other sessions' readings and layout choice; the summary breakdown makes no API calls.
     tick = $.clock.every(60_000, () => void refresh($, startedAt))
     return result
   })

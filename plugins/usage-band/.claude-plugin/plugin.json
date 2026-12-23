@@ -1,6 +1,6 @@
 {
   "name": "usage-band",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "A colour-coded band above the prompt: context window, session and weekly usage, and cache hit rate, in five layouts",
   "author": {
     "name": "GreyManSoftware"
