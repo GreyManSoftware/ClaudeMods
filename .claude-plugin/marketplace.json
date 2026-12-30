@@ -7,6 +7,11 @@
       "name": "usage-band",
       "source": "./plugins/usage-band",
       "description": "A colour-coded band above the prompt: context window, session and weekly usage, and cache hit rate"
+    },
+    {
+      "name": "whatnow",
+      "source": "./plugins/whatnow",
+      "description": "Your last message above the prompt, with a side pane showing it and Claude's replies from the start"
     }
   ]
 }

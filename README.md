@@ -6,6 +6,7 @@ hook-module plugin; this repository is a plugin marketplace listing them.
 | Mod | What it does |
 | --- | --- |
 | [usage-band](plugins/usage-band) | Colour-coded band above the prompt: context, session and weekly usage, cache hit rate |
+| [whatnow](plugins/whatnow) | WhatNow?: your last message above the prompt, and a side pane with Claude's replies from the start |
 
 ## Install
 
