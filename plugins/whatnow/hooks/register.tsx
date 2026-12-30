@@ -7,9 +7,23 @@ const replies = atom({ plugin: 'whatnow', key: 'replies' } as const, [])
 
 /** Prompts typed in the terminal, over Remote Control, and in the desktop app. */
 const PERSON: ReadonlySet<string> = new Set(['composer', 'bridge', 'sdk'])
+/** The desktop app sends its own notes as `sdk` prompts too, alone or around what the person typed. */
+const APP_NOTES =
+  /<(system-reminder|side-sessions-event|ci-monitor-event|artifact-view-context|bash-input|bash-stdout|bash-stderr)\b[^>]*>[\s\S]*?<\/\1>/g
+const PASTE_TAGS = /<\/?pasted_content\b[^>]*>/g
 const PREVIEW_WORDS = 15
 /** Background events can add turns for hours after a prompt; this bounds what is kept. */
 const MAX_REPLIES = 10
+
+/** What the person wrote themselves; empty when the app wrote the whole prompt. */
+const typedText = (text: string) => text.replace(APP_NOTES, '').replace(PASTE_TAGS, '').trim()
+
+/** Keeps the first reply, which answers the message itself, and the newest ones after it. */
+const addReply = (list: readonly string[], answer: string) => {
+  const all = [...list, answer]
+
+  return all.length > MAX_REPLIES ? [...all.slice(0, 1), ...all.slice(1 - MAX_REPLIES)] : all
+}
 
 const preview = (text: string) => {
   const words = text.trim().split(/\s+/)
@@ -41,8 +55,10 @@ export const register: Register = on => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    if (PERSON.has(e.origin.kind) && !e.isMeta && !e.command && e.text.trim() !== '') {
-      await update($, message, () => e.text, { lasts: 'transcript' })
+    const text = PERSON.has(e.origin.kind) && !e.isMeta && !e.command ? typedText(e.text) : ''
+
+    if (text !== '') {
+      await update($, message, () => text, { lasts: 'transcript' })
       await update($, replies, () => [], { lasts: 'transcript' })
     }
 
@@ -51,7 +67,7 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined && e.answer.trim() !== '') {
-      await update($, replies, list => [...list, e.answer].slice(-MAX_REPLIES), { lasts: 'transcript' })
+      await update($, replies, list => addReply(list, e.answer), { lasts: 'transcript' })
     }
 
     return next(e)

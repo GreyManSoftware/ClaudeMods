@@ -1,6 +1,6 @@
 {
   "name": "whatnow",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "WhatNow? shows your last message above the prompt, and opens it with Claude's reply, from the start, in a side pane",
   "author": {
     "name": "GreyManSoftware"

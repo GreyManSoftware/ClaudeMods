@@ -53,6 +53,37 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
   })
 }
 
+test("the app's own notes don't replace the message", async ($, on) => {
+  const note = '<system-reminder>\nThe session "Worker" finished a turn.\n</system-reminder>'
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+
+  await $.prompt.submit(typed(`${note}\n\nfix the <b>login</b> page\n<pasted_content id="1">log line</pasted_content>`))
+  await $.turn.complete(ended('fixed it'))
+  await $.prompt.submit(typed(`${note}\n<side-sessions-event>\nWorker is idle.\n</side-sessions-event>`))
+  await $.prompt.submit(typed('<bash-input>ls</bash-input><bash-stdout>a</bash-stdout><bash-stderr></bash-stderr>'))
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect((await ui.find({ type: 'Text', text: /login/ }))?.text).toBe('fix the <b>login</b> page\nlog line')
+  expect((await ui.find({ type: 'Markdown' }))?.props.text).toBe('fixed it')
+  await ui.unmount()
+})
+
+test('a long run of replies keeps the first and the newest', async ($, on) => {
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+
+  await $.prompt.submit(typed('go'))
+  for (let i = 1; i <= 13; i++) {
+    await $.turn.complete(ended(`r${i}`))
+  }
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  const text = (await ui.find({ type: 'Markdown' }))?.props.text
+  expect(text).toBe(['r1', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10', 'r11', 'r12', 'r13'].join('\n\n---\n\n'))
+  await ui.unmount()
+})
+
 test('the button and /jump both open the pane', async ($, on) => {
   const opened: string[] = []
   on('session.start', (_, e) => ({ cwd: e.cwd }))
