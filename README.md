@@ -1,14 +1,18 @@
 # ClaudeMods
 
-Mods for [Claude Code](https://claude.com/claude-code) and the Claude desktop app's Code tab. Each mod is a
-hook-module plugin; this repository is a plugin marketplace listing them.
+This marketplace offers UI plugins and output styles for [Claude Code](https://claude.com/claude-code)
+and the Claude desktop app's Code tab.
 
 | Mod | What it does |
 | --- | --- |
 | [usage-band](plugins/usage-band) | Colour-coded band above the prompt: context, session and weekly usage, cache hit rate |
 | [whatnow](plugins/whatnow) | WhatNow?: your last message above the prompt, and a side pane with Claude's replies from the start |
+| [stfu](plugins/stfu) | An output style that works quietly, then ends each turn with a short summary of what changed and why |
 
 ## Install
+
+Replace `usage-band` in the examples with the plugin name from the table. For an output style, follow the
+plugin's README to select it after installation.
 
 At the prompt of a terminal Claude Code session:
 
@@ -37,9 +41,10 @@ sessions already open.
 ```
 .claude-plugin/marketplace.json   the marketplace: one entry per mod
 plugins/<mod>/
-  .claude-plugin/plugin.json      manifest (name, version, types contract)
-  hooks/hooks.json                points at the hooks module
-  hooks/register.tsx              the mod itself
+  .claude-plugin/plugin.json      manifest (name, version, optional types contract)
+  hooks/hooks.json                points at the hooks module for a UI plugin
+  hooks/register.tsx              UI plugin code
+  output-styles/<style>.md        instructions for an output style
   types/index.d.ts                $.state contract, when the mod keeps state
   README.md                       what it does
 AGENTS.md                         instructions for coding agents working here

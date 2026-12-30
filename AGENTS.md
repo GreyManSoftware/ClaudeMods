@@ -1,7 +1,7 @@
 # Agent guide
 
-This repository is a Claude Code plugin marketplace of mods (hook-module plugins). Read this before installing,
-using or changing one.
+This Claude Code marketplace lists hook-module UI plugins and output styles. Read this before installing,
+using or changing a plugin.
 
 ## Using a mod
 
@@ -11,8 +11,8 @@ using or changing one.
 - Check what is installed and where it is read from: `claude plugin list`.
 - Turn one off without uninstalling: set `"enabledPlugins": { "<mod>@claude-mods": false }` in
   `~/.claude/settings.json`, or `claude plugin uninstall <mod>@claude-mods` to remove it.
-- Mods draw UI (bands, panes, status entries); they do not add tools you call. Each mod's `README.md` says what
-  it shows and which hooks it uses.
+- UI plugins use hooks to draw bands, panes or status entries. Output styles use Markdown files under
+  `output-styles/` and need no hooks. Follow the plugin's README to select a style after installation.
 
 ## Changing or adding a mod
 

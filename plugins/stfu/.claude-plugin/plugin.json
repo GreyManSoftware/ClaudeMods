@@ -1,0 +1,10 @@
+{
+  "name": "stfu",
+  "version": "0.1.0",
+  "description": "An output style that works quietly, then ends each turn with a short summary of what changed and why",
+  "author": {
+    "name": "GreyManSoftware"
+  },
+  "repository": "https://github.com/GreyManSoftware/ClaudeMods",
+  "license": "MIT"
+}

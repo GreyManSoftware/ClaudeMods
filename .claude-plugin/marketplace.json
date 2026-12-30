@@ -12,6 +12,11 @@
       "name": "whatnow",
       "source": "./plugins/whatnow",
       "description": "Your last message above the prompt, with a side pane showing it and Claude's replies from the start"
+    },
+    {
+      "name": "stfu",
+      "source": "./plugins/stfu",
+      "description": "An output style that works quietly, then ends each turn with a short summary of what changed and why"
     }
   ]
 }
