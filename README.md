@@ -7,7 +7,7 @@ and the Claude desktop app's Code tab.
 | --- | --- |
 | [usage-band](plugins/usage-band) | Colour-coded band above the prompt: context, session and weekly usage, cache hit rate |
 | [whatnow](plugins/whatnow) | WhatNow?: your last message above the prompt, and a side pane with Claude's replies from the start |
-| [stfu](plugins/stfu) | An output style that works quietly, then ends each turn with a short summary of what changed and why |
+| [stfu](plugins/stfu) | Your agent giving you its life story? Won't shut up? Can't wait to spend a billion output tokens on shit you won't even read? Get them to stfu! |
 
 ## Install
 

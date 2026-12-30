@@ -1,7 +1,7 @@
 {
   "name": "stfu",
-  "version": "0.1.0",
-  "description": "An output style that works quietly, then ends each turn with a short summary of what changed and why",
+  "version": "0.1.1",
+  "description": "Your agent giving you its life story? Won't shut up? Can't wait to spend a billion output tokens on shit you won't even read? Get them to stfu!",
   "author": {
     "name": "GreyManSoftware"
   },

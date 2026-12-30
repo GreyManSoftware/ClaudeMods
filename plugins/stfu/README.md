@@ -1,14 +1,15 @@
 # stfu
 
-An output style for Claude Code. Claude works quietly instead of narrating each step, then ends the turn with a short
-summary:
+Your agent giving you its life story? Won't shut up? Can't wait to spend a billion output tokens on shit you won't even read? **Get them to stfu!**
 
-- what changed, and why
-- discoveries or breakages that led to a decision
-- anything that needs you, or that was skipped or not checked
+`stfu` is a Claude Code output style. It cuts the running commentary and asks Claude to finish with a short summary of
 
-Errors, failed tests, security warnings and approval requests are never shortened, and you still get full detail
-whenever you ask for it.
+- what changed and why
+- what broke or influenced a decision
+- anything that needs your input or still needs checking
+
+The style tells Claude to report errors, failed tests, security warnings and approval requests in full.
+Want the long version? Just ask.
 
 ## Install
 
